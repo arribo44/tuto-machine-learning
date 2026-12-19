@@ -1,0 +1,10 @@
+Meilleurs réglages : {'svc__C': 10, 'svc__gamma': 'scale', 'svc__kernel': 'rbf'}
+              precision    recall  f1-score   support
+
+     bénigne       0.96      0.99      0.97        90
+     maligne       0.98      0.92      0.95        53
+
+    accuracy                           0.97       143
+   macro avg       0.97      0.96      0.96       143
+weighted avg       0.97      0.97      0.96       143
+

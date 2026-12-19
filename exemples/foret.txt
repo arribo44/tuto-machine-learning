@@ -1,0 +1,14 @@
+Un arbre   : 63.2%
+200 arbres : 75.9%
+alcohol                 0.106
+sulphates               0.047
+volatile acidity        0.021
+total sulfur dioxide    0.021
+pH                      0.005
+residual sugar          0.004
+chlorides               0.004
+citric acid             0.003
+fixed acidity           0.001
+density                -0.004
+free sulfur dioxide    -0.008
+dtype: float64

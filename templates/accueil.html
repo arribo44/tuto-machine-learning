@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenu %}
+<header class="hero">
+<div>
+<h1>Comprendre le machine learning en manipulant de vraies données</h1>
+<p class="chapeau">Chaque leçon explique une idée, te laisse régler un modèle entraîné sur un jeu Kaggle, puis montre ses points forts, ses points faibles et ses limites.</p>
+</div>
+{% include "illustrations/accueil.svg" %}
+</header>
+
+<h2>Avant de commencer</h2>
+<div class="texte">
+<p><strong>Apprendre, c'est généraliser.</strong> Un modèle observe des exemples et en tire une règle. Ce qui compte n'est pas de réussir sur ces exemples, mais sur des cas nouveaux. On coupe donc les données en deux : une partie pour <strong>l'entraînement</strong>, une autre gardée pour <strong>le test</strong>, comme un examen dont on n'a pas vu le sujet.</p>
+<p><strong>Deux échecs possibles.</strong> Le modèle trop simple rate la règle : les deux scores sont mauvais (<em>sous-apprentissage</em>). Le modèle trop souple apprend par cœur : excellent à l'entraînement, décevant au test (<em>surapprentissage</em>).</p>
+<p><strong>Avec ou sans réponses.</strong> En apprentissage <em>supervisé</em>, les exemples portent la bonne réponse : un nombre (régression) ou une catégorie (classification). En <em>non supervisé</em>, il n'y a pas de réponse : on cherche des groupes ou une forme plus simple.</p>
+</div>
+
+<p><a class="bouton" href="{{ url_for('outils') }}">Commencer : les outils et le découpage des données</a></p>
+
+<h2>Les leçons</h2>
+<ol class="sommaire">
+{% for x in lecons %}
+  <li><a href="{{ url_for('lecon', cle=x.cle) }}"><span class="num">{{ loop.index }}</span>{% include "illustrations/" ~ x.cle ~ ".svg" %}<span><strong>{{ x.titre }}</strong><span class="doux">{{ x.resume }}</span></span><span class="famille">{{ x.famille }}</span></a></li>
+{% endfor %}
+</ol>
+<p>Ensuite, la page <a href="{{ url_for('comparer') }}">Comparer et choisir</a> résume quand utiliser quoi.</p>
+{% endblock %}

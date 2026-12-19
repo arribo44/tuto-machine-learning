@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}Jeux de données · Tuto machine learning{% endblock %}
+{% block contenu %}
+<header class="hero">
+<div>
+<h1>Les jeux de données</h1>
+<p class="chapeau">Six jeux publics de Kaggle. Le bouton « Télécharger » récupère le fichier directement, sans compte.</p>
+</div>
+{% include "illustrations/donnees.svg" %}
+</header>
+{% for j in jeux %}{% include "_jeu.html" %}{% endfor %}
+<h2>Si le téléchargement échoue</h2>
+<p class="texte">Ouvre la page Kaggle, clique sur « Download », décompresse l'archive et place le CSV dans le dossier <code>data/</code> sous le nom indiqué. Pour le cancer du sein, le fichier s'appelle <code>data.csv</code> dans l'archive : renomme-le <code>breast_cancer.csv</code>.</p>
+{% endblock %}

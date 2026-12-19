@@ -1,0 +1,7 @@
+Cases vides : {'Age': 177, 'Cabin': 687, 'Embarked': 2}
+Lignes sans aucun vide : 183 sur 891
+Vins en double : 240 sur 1599
+Frais extrêmes : 139 dont fumeurs : 136
+Données propres   R² test = 0.41
+Données abîmées   R² test = 0.03
+Données réparées  R² test = 0.41

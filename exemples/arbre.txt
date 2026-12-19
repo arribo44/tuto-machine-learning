@@ -1,0 +1,25 @@
+Meilleurs réglages : {'max_depth': 5, 'min_samples_leaf': 1}
+Exactitude test    : 76.7%
+|--- Femme <= 0.50
+|   |--- Age <= 3.50
+|   |   |--- SibSp <= 2.50
+|   |   |   |--- class: 1
+|   |   |--- SibSp >  2.50
+|   |   |   |--- class: 0
+|   |--- Age >  3.50
+|   |   |--- Pclass <= 1.50
+|   |   |   |--- class: 0
+|   |   |--- Pclass >  1.50
+|   |   |   |--- class: 0
+|--- Femme >  0.50
+|   |--- Pclass <= 2.50
+|   |   |--- Fare <= 28.86
+|   |   |   |--- class: 1
+|   |   |--- Fare >  28.86
+|   |   |   |--- class: 1
+|   |--- Pclass >  2.50
+|   |   |--- Fare <= 7.89
+|   |   |   |--- class: 1
+|   |   |--- Fare >  7.89
+|   |   |   |--- class: 0
+

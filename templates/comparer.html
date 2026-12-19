@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre %}Comparer et choisir · Tuto machine learning{% endblock %}
+{% block contenu %}
+<header class="hero">
+<div>
+<h1>Comparer et choisir</h1>
+<p class="chapeau">Pars de ta question, pas de l'algorithme.</p>
+</div>
+{% include "illustrations/comparer.svg" %}
+</header>
+<h2>Par où commencer</h2>
+<dl class="choix">
+  <dt>Je veux prédire un nombre</dt>
+  <dd><a href="{{ url_for('lecon', cle='regression') }}">Régression linéaire</a> d'abord, puis <a href="{{ url_for('lecon', cle='foret') }}">forêt aléatoire</a>. Garde la forêt si elle gagne nettement.</dd>
+  <dt>Je veux prédire une catégorie</dt>
+  <dd><a href="{{ url_for('lecon', cle='classification') }}">Régression logistique</a> d'abord, puis forêt. Essaie un <a href="{{ url_for('lecon', cle='svm') }}">SVM</a> si tu as peu de lignes et beaucoup de colonnes.</dd>
+  <dt>Je dois expliquer chaque décision</dt>
+  <dd>Régression, ou <a href="{{ url_for('lecon', cle='arbre') }}">arbre</a> de faible profondeur.</dd>
+  <dt>Je n'ai pas de réponse connue dans mes données</dt>
+  <dd><a href="{{ url_for('lecon', cle='kmoyennes') }}">K-moyennes</a> pour trouver des groupes.</dd>
+  <dt>J'ai trop de colonnes</dt>
+  <dd><a href="{{ url_for('lecon', cle='reduction') }}">ACP</a> pour simplifier, t-SNE pour regarder.</dd>
+</dl>
+<h2>Toutes les techniques côte à côte</h2>
+<div class="defile" tabindex="0" role="region" aria-label="Tableau comparatif"><table>
+<thead><tr><th>Méthode</th><th>Ce qu'elle donne</th><th>À choisir quand</th><th>À éviter quand</th><th>Mise à l'échelle</th><th>Lisible</th><th>Volume</th></tr></thead>
+<tbody>{% for cle, nom, type, echelle, lisible, volume, oui, non in comparatif %}
+<tr><th scope="row"><a href="{{ url_for('lecon', cle=cle) }}">{{ nom }}</a></th><td>{{ type }}</td><td>{{ oui }}</td><td>{{ non }}</td><td>{{ echelle }}</td><td>{{ lisible }}</td><td>{{ volume }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% include "_wiki.html" %}
+<h2>Les pièges communs à toutes les méthodes</h2>
+<ul class="texte">
+  <li><strong>Des données sales.</strong> Cases vides, codes 999, doublons : commence par <a href="{{ url_for('lecon', cle='nettoyage') }}">nettoyer</a>.</li>
+  <li><strong>La fuite de données.</strong> Calculer une moyenne ou une échelle sur tout le fichier avant de couper donne au modèle un aperçu du test. Utilise un <code>Pipeline</code>.</li>
+  <li><strong>Régler sur le test.</strong> Choisis les réglages par validation croisée sur l'entraînement ; le test ne sert qu'une fois, à la fin.</li>
+  <li><strong>Juger sans point de comparaison.</strong> Calcule toujours le score d'une réponse naïve : la moyenne ou la classe la plus fréquente.</li>
+  <li><strong>Confondre association et cause.</strong> Une variable utile pour prédire n'est pas forcément un levier d'action.</li>
+</ul>
+{% endblock %}

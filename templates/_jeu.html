@@ -1,0 +1,14 @@
+<div class="jeu" data-jeu="{{ j.cle }}">
+  {% include "illustrations/jeu_" ~ j.cle ~ ".svg" %}
+  <div>
+    <strong>{{ j.titre }}</strong>
+    <p>{{ j.resume }}</p>
+    <p class="doux">À prédire : {{ j.cible }}</p>
+    <p class="doux">Fichier : <code>{{ j.chemin }}</code></p>
+  </div>
+  <div class="jeu-actions">
+    <span class="etat">{% if j.present %}✓ Prêt{% else %}Pas encore téléchargé{% endif %}</span>
+    {% if not j.present %}<button type="button" data-telecharger="{{ j.cle }}">Télécharger</button>{% endif %}
+    <a href="{{ j.url }}" target="_blank" rel="noopener">Page Kaggle</a>
+  </div>
+</div>

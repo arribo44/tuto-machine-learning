@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block titre %}{{ l.titre }} · Tuto machine learning{% endblock %}
+{% block contenu %}
+<header class="hero">
+<div>
+<p class="doux">Leçon {{ numero }} sur {{ lecons|length }} · {{ l.famille }}</p>
+<h1>{{ l.titre }}</h1>
+<p class="chapeau">{{ l.resume }}</p>
+{% include "_wiki.html" %}
+</div>
+{% include "illustrations/" ~ l.cle ~ ".svg" %}
+</header>
+
+<h2>L'idée</h2>
+<div class="texte">{% for p in l.idee %}<p>{{ p|safe }}</p>{% endfor %}</div>
+
+<h2>{{ "Les données" if jeux|length > 1 else "Le jeu de données" }}</h2>
+{% for j in jeux %}{% include "_jeu.html" %}{% endfor %}
+
+{% for b in labos %}
+<section class="labo" data-labo="{{ b.nom }}">
+  <h2>À toi de jouer : {{ b.titre }}</h2>
+  {% for p in b.intro %}<p class="texte">{{ p|safe }}</p>{% endfor %}
+  {% if b.reperes %}<div class="defile"><table class="petit">
+    <thead><tr>{% for t in b.reperes_titre or ["Colonne ajoutée", "Type d'aide", "Ce qu'elle contient"] %}<th>{{ t }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for n, t, d in b.reperes %}<tr><th scope="row">{{ n }}</th><td>{{ t }}</td><td>{{ d }}</td></tr>{% endfor %}</tbody>
+  </table></div>{% endif %}
+  <ol class="essais">{% for e in b.essais %}<li>{{ e|safe }}</li>{% endfor %}</ol>
+  <form class="reglages">
+  {% for r in b.reglages %}
+  {% if r.type == "cases" %}
+    <fieldset class="cases" data-cases="{{ r.cle }}"><legend>{{ r.nom }}</legend>
+    {% for v, n in r.options.items() %}<label data-cle="{{ v }}" style="--c:var(--s{{ r.couleurs[v] }})"><input type="checkbox" value="{{ v }}" {% if v in r.defaut.split(",") %}checked{% endif %}><span class="terme">{{ n }}</span></label>{% endfor %}
+    </fieldset>
+  {% else %}
+    <label><span>{{ r.nom }}{% if r.type == "curseur" %} : <output>{{ r.defaut }}{{ r.unite }}</output>{% endif %}</span>
+    {% if r.type == "curseur" %}
+      <input type="range" name="{{ r.cle }}" min="{{ r.min }}" max="{{ r.max }}" step="{{ r.pas }}" value="{{ r.defaut }}" data-unite="{{ r.unite }}">
+    {% else %}
+      <select name="{{ r.cle }}">{% for v, n in r.options.items() %}<option value="{{ v }}" {% if v == r.defaut %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    {% endif %}
+    </label>
+  {% endif %}
+  {% endfor %}
+  </form>
+  <p class="message" role="status"></p>
+  <dl class="mesures"></dl>
+  <div class="graphiques"></div>
+  {% if b.encadre %}<aside class="encadre"><h3>{{ b.encadre.titre }}</h3>{% for p in b.encadre.textes %}<p>{{ p|safe }}</p>{% endfor %}</aside>{% endif %}
+  {% for p in b.apres %}<p class="texte apres">{{ p|safe }}</p>{% endfor %}
+</section>
+{% endfor %}
+
+<h2>Points forts et points faibles</h2>
+<div class="deux">
+  <div><h3>Les plus</h3><ul class="plus">{% for x in l.plus %}<li>{{ x|safe }}</li>{% endfor %}</ul></div>
+  <div><h3>Les moins</h3><ul class="moins">{% for x in l.moins %}<li>{{ x|safe }}</li>{% endfor %}</ul></div>
+  <div><h3>Les limites</h3><p>{{ l.limites|safe }}</p></div>
+  <div><h3>Quand l'utiliser</h3><ul>{% for x in l.usages %}<li>{{ x|safe }}</li>{% endfor %}</ul></div>
+</div>
+<h3>Pour aller plus loin</h3>
+<p class="texte">{{ l.variantes|safe }}</p>
+
+<h2>Le code</h2>
+<p>Lance-le depuis le dossier du projet : <code>.venv/bin/python {{ fichier }}</code></p>
+<div class="code"><button type="button" data-copier>Copier</button><pre tabindex="0"><code>{{ code }}</code></pre></div>
+<details><summary>Voir le résultat attendu</summary><pre tabindex="0">{{ sortie }}</pre></details>
+
+<h2>Vérifie que c'est compris</h2>
+{% for q, reponses, bonne, pourquoi in l.quiz %}
+<fieldset class="quiz" data-bonne="{{ bonne }}">
+  <legend>{{ q }}</legend>
+  {% for r in reponses %}<button type="button">{{ r }}</button>{% endfor %}
+  <p class="retour" role="status" data-pourquoi="{{ pourquoi }}"></p>
+</fieldset>
+{% endfor %}
+
+<p class="suite">{% if suivante %}<a class="bouton" href="{{ url_for('lecon', cle=suivante.cle) }}">Leçon suivante : {{ suivante.titre }}</a>
+{% else %}<a class="bouton" href="{{ url_for('comparer') }}">Comparer toutes les techniques</a>{% endif %}</p>
+{% endblock %}

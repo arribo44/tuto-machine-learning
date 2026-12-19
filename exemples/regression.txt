@@ -1,0 +1,3 @@
+R² test        : 0.80
+Erreur moyenne : 4069 $
+R² avec croisement IMC × fumeur : 0.88

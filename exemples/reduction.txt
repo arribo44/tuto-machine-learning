@@ -1,0 +1,6 @@
+30 variables -> 10 axes pour 95 % de la variance
+ 1 axes : exactitude 91.6%
+ 2 axes : exactitude 95.1%
+ 5 axes : exactitude 97.0%
+10 axes : exactitude 98.1%
+30 axes : exactitude 98.1%

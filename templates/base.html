@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}Tuto machine learning{% endblock %}</title>
+<link rel="icon" href="data:,">
+<script>
+// Avant l'affichage, pour éviter un flash du mauvais thème. Sans choix enregistré, on suit l'ordinateur.
+(() => {
+  let t = null;
+  try { t = localStorage.getItem("theme"); } catch {}
+  if (!["clair", "sombre", "tableau", "cahier"].includes(t)) t = matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair";
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='graphiques.js') }}" defer></script>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<nav class="menu" aria-label="Leçons">
+  <a class="marque" href="{{ url_for('accueil') }}">Tuto machine learning</a>
+  <ul class="avant">
+    <li><a href="{{ url_for('outils') }}" {% if page == 'outils' %}aria-current="page"{% endif %}>Outils et découpage</a></li>
+  </ul>
+  <ol>
+  {% for x in lecons %}
+    <li><a href="{{ url_for('lecon', cle=x.cle) }}" {% if page == x.cle %}aria-current="page"{% endif %}><span class="num">{{ loop.index }}</span>{{ x.titre }}</a></li>
+  {% endfor %}
+  </ol>
+  <ul>
+    <li><a href="{{ url_for('comparer') }}" {% if page == 'comparer' %}aria-current="page"{% endif %}>Comparer et choisir</a></li>
+    <li><a href="{{ url_for('page_donnees') }}" {% if page == 'donnees' %}aria-current="page"{% endif %}>Jeux de données</a></li>
+  </ul>
+</nav>
+{% include "_theme.html" %}
+<main id="contenu">{% block contenu %}{% endblock %}</main>
+<button type="button" class="haut" aria-label="Remonter en haut de la page" title="Haut de page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+</body>
+</html>

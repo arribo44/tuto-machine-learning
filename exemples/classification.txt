@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+      décédé       0.82      0.82      0.82       137
+   survivant       0.71      0.72      0.72        86
+
+    accuracy                           0.78       223
+   macro avg       0.77      0.77      0.77       223
+weighted avg       0.78      0.78      0.78       223
+
+AUC : 0.84

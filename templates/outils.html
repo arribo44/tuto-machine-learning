@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titre %}Les outils et le découpage · Tuto machine learning{% endblock %}
+{% block contenu %}
+<header class="hero">
+<div>
+<p class="doux">À lire avant la leçon 1</p>
+<h1>Les outils et le découpage des données</h1>
+<p class="chapeau">Avec quoi on travaille, et comment on partage les données pour juger un modèle honnêtement.</p>
+</div>
+{% include "illustrations/outils.svg" %}
+</header>
+
+<h2>On utilise scikit-learn</h2>
+<div class="texte">
+<p><strong>scikit-learn</strong> est une bibliothèque Python gratuite et libre. Elle contient toutes les techniques de ce tuto, et elles s'utilisent toutes presque de la même façon :</p>
+</div>
+<pre tabindex="0"><code>modele = LinearRegression()        # 1. choisir un modèle
+modele.fit(X_train, y_train)       # 2. apprendre sur l'entraînement
+modele.predict(X_test)             # 3. prédire sur des cas nouveaux
+modele.score(X_test, y_test)       # 4. mesurer la qualité</code></pre>
+<p class="texte">Pour essayer une forêt aléatoire, il suffit de remplacer la première ligne. <code>X</code> désigne les colonnes qui servent à prédire, <code>y</code> la réponse à trouver. Autour, <strong>pandas</strong> lit les fichiers CSV et <strong>NumPy</strong> fait les calculs.</p>
+
+<h2>Les autres bibliothèques</h2>
+<p class="texte">scikit-learn n'est pas la seule. Chacune a sa spécialité, et on en combine souvent plusieurs.</p>
+<div class="defile" tabindex="0" role="region" aria-label="Comparatif des bibliothèques"><table>
+<thead><tr><th>Bibliothèque</th><th>Spécialité</th><th>Les plus</th><th>Les moins</th><th>À choisir quand</th><th>Prise en main</th></tr></thead>
+<tbody>{% for nom, spe, plus, moins, quand, niveau in bibliotheques %}
+<tr><th scope="row">{{ nom }}</th><td>{{ spe }}</td><td>{{ plus }}</td><td>{{ moins }}</td><td>{{ quand }}</td><td>{{ niveau }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="texte"><strong>En résumé :</strong> pour un tableau de données de taille courante, commence par scikit-learn. Passe à XGBoost ou LightGBM pour gagner en précision, et à PyTorch ou Keras pour des images, du son ou du texte.</p>
+
+<h2>Entraînement et test : quelles proportions ?</h2>
+<div class="texte">
+<p>On ne donne jamais toutes les données au modèle. On en cache une partie, le <strong>test</strong>, pour vérifier ensuite qu'il sait prédire des cas qu'il n'a jamais vus.</p>
+<p>En général, on garde <strong>70 à 80 % pour l'entraînement</strong> et <strong>20 à 30 % pour le test</strong>. Le partage le plus cité est 80/20. Ce tuto utilise 75/25, la valeur par défaut de scikit-learn.</p>
+</div>
+<figure class="partages">
+<figcaption>Trois partages courants</figcaption>
+{% for nom, parts in [("Classique", [(80, "Entraînement", 1), (20, "Test", 2)]), ("Ce tuto", [(75, "Entraînement", 1), (25, "Test", 2)]), ("Avec validation", [(60, "Entraînement", 1), (20, "Validation", 3), (20, "Test", 2)])] %}
+<div class="partage"><span>{{ nom }}</span><div>{% for v, n, c in parts %}<div style="flex:{{ v }};--c:var(--s{{ c }})"><i></i><b>{{ v }} %</b> {{ n }}</div>{% endfor %}</div></div>
+{% endfor %}
+</figure>
+<h3>La bonne proportion dépend surtout de la taille du jeu</h3>
+<div class="defile" tabindex="0" role="region" aria-label="Proportions selon la taille"><table class="petit">
+<thead><tr><th>Nombre de lignes</th><th>Partage habituel</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><th scope="row">Moins de 1 000 environ</th><td>Validation croisée, ou 70/30</td><td>Un petit test donne un score qui dépend beaucoup du hasard du tirage</td></tr>
+<tr><th scope="row">De 1 000 à 100 000</th><td>80/20 ou 75/25</td><td>Assez de lignes des deux côtés</td></tr>
+<tr><th scope="row">Plusieurs millions</th><td>98/1/1 (entraînement, validation, test)</td><td>1 % représente déjà des dizaines de milliers de cas</td></tr>
+</tbody></table></div>
+<p class="texte">Ce sont des habitudes, pas des règles. Plus d'entraînement aide le modèle à apprendre ; plus de test rend la note plus fiable.</p>
+
+<h3>Dans ce tuto</h3>
+<div class="defile" tabindex="0" role="region" aria-label="Découpage des jeux du tuto"><table class="petit">
+<thead><tr><th>Jeu</th><th>Lignes utilisées</th><th>Entraînement (75 %)</th><th>Test (25 %)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Assurance</th><td>1 337</td><td>1 002</td><td>335</td></tr>
+<tr><th scope="row">Titanic</th><td>891</td><td>668</td><td>223</td></tr>
+<tr><th scope="row">Cancer du sein</th><td>569</td><td>426</td><td>143</td></tr>
+<tr><th scope="row">Vin rouge (sans les doublons)</th><td>1 359</td><td>1 019</td><td>340</td></tr>
+</tbody></table></div>
+<p class="texte">Les k-moyennes (leçon 5) n'ont pas de découpage : sans bonne réponse connue, il n'y a pas de note de test à calculer. Les points simulés de la leçon 4 sont partagés en 60/40, et les comparaisons des leçons 4 et 9 utilisent la validation croisée.</p>
+
+<h2>Et la validation ?</h2>
+<div class="texte">
+<p>Si tu compares vingt réglages et gardes le meilleur score de test, tu as choisi en regardant les réponses de l'examen. Pour l'éviter, on utilise une troisième partie, la <strong>validation</strong> : elle sert à choisir les réglages, et le test ne sert qu'une fois, à la fin.</p>
+<p>La <strong>validation croisée</strong> fait la même chose sans sacrifier de données. On coupe l'entraînement en 5 blocs ; chacun sert de contrôle à son tour pendant que le modèle apprend sur les 4 autres, puis on fait la moyenne des 5 scores.</p>
+<p><em>Dans les leçons, les curseurs affichent directement le score de test pour que tu voies le surapprentissage. Dans un vrai projet, choisis tes réglages par validation croisée.</em></p>
+</div>
+
+<h2>Le code du découpage</h2>
+<pre tabindex="0"><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,     # 25 % pour le test
+    random_state=42,    # même tirage à chaque lancement
+    stratify=y,         # mêmes proportions de classes des deux côtés (classification)
+)</code></pre>
+<ul class="texte">
+<li><strong>Mélange les lignes.</strong> La fonction le fait par défaut. Un fichier trié donnerait un test qui ne ressemble pas à l'entraînement.</li>
+<li><strong>Exception : les données datées.</strong> Pour prévoir des ventes, entraîne sur le passé et teste sur la période la plus récente, sans mélanger.</li>
+<li><strong>Découpe avant de préparer.</strong> Les moyennes et les échelles se calculent sur l'entraînement seulement.</li>
+</ul>
+
+<p class="suite"><a class="bouton" href="{{ url_for('lecon', cle=lecons[0].cle) }}">Leçon 1 : {{ lecons[0].titre }}</a></p>
+{% endblock %}

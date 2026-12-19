@@ -1,0 +1,2 @@
+Linéaire (régression)    R² = 0.74 ± 0.04
+Non linéaire (forêt)     R² = 0.85 ± 0.03

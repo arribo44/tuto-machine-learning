@@ -1,0 +1,1 @@
+<p class="sur-wiki">Sur Wikipédia : {% for nom, langue, url in sujets %}<a href="{{ url }}" hreflang="{{ langue }}" target="_blank" rel="noopener">{{ nom }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
