@@ -3,6 +3,18 @@
 Neuf leçons interactives en français : régression, nettoyage des données, classification, linéaire ou non linéaire, k-moyennes,
 arbres de décision, forêts aléatoires, SVM et réduction de dimension.
 
+## Technologies
+
+| Technologie | Rôle |
+|---|---|
+| Python (testé avec la version 3.12) | Langage du serveur, des modèles et des exemples |
+| Flask et Jinja2 | Serveur web, pages et API |
+| scikit-learn | Modèles de machine learning et mesures |
+| pandas et NumPy | Lecture des CSV et calculs |
+| HTML, CSS et JavaScript, sans framework | Interface, thèmes et réglages interactifs |
+| SVG | Graphiques et illustrations, sans bibliothèque externe |
+| unittest | Tests automatiques |
+
 ## Lancer
 
 ```bash
@@ -30,3 +42,7 @@ Puis ouvrir <http://127.0.0.1:5000>. Les jeux Kaggle se téléchargent depuis la
 ```bash
 .venv/bin/python -m unittest discover tests
 ```
+
+## Licence
+
+Code sous licence [MIT](LICENSE). Les jeux de données ne sont pas inclus : ils viennent de Kaggle et gardent chacun leur propre licence.
