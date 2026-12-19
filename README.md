@@ -3,6 +3,20 @@
 Neuf leçons interactives en français : régression, nettoyage des données, classification, linéaire ou non linéaire, k-moyennes,
 arbres de décision, forêts aléatoires, SVM et réduction de dimension.
 
+![Page d'accueil du tuto, thème clair](docs/captures/accueil.png)
+
+## Aperçu
+
+Chaque leçon contient des réglages à manipuler : les modèles sont réentraînés et les graphiques se mettent à jour. Quatre thèmes sont proposés.
+
+| Régression : choisir les colonnes et lire la formule (Tableau noir) | K-moyennes : former des groupes de clients (Cahier d'écolier) |
+|---|---|
+| ![Cases à cocher colorées et formule apprise par la régression](docs/captures/regression.png) | ![Nuage de points de 200 clients répartis en cinq groupes](docs/captures/k-moyennes.png) |
+
+**SVM : voir la frontière entre deux classes (Sombre)**
+
+![Frontière courbe d'un SVM entre tumeurs bénignes et malignes](docs/captures/svm.png)
+
 ## Technologies
 
 | Technologie | Rôle |
